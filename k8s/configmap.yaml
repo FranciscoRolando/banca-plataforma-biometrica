@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: biometrics-config
+data:
+  SPRING_PROFILES_ACTIVE: postgres
+  KAFKA_BOOTSTRAP: kafka:29092
+  DB_URL: jdbc:postgresql://postgres:5432/biometrics
+  DB_USER: biometrics
+  DB_PASSWORD: biometrics
