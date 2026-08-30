@@ -1,0 +1,43 @@
+<div class="card">
+  <h2>Validación biométrica</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="sampleId">Identificador de muestra</label>
+      <input id="sampleId" name="sampleId" type="text" [(ngModel)]="sampleId" placeholder="P. ej. SMP-2026-00001" />
+    </div>
+
+    <div class="form-group">
+      <label for="documentType">Tipo de documento</label>
+      <select id="documentType" name="documentType" [(ngModel)]="documentType">
+        <option value="INE">Credencial INE</option>
+        <option value="PASSPORT">Pasaporte</option>
+        <option value="MATRICULA">Matrícula consular</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="image">Imagen del documento</label>
+      <input id="image" name="image" type="file" accept="image/*" (change)="onFileSelected($event)" />
+    </div>
+
+    <button type="submit" [disabled]="loading">{{ loading ? 'Validando…' : 'Validar muestra' }}</button>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </form>
+
+  <div class="resultado" *ngIf="resultado">
+    <h3>Resultado</h3>
+    <p><strong>Muestra:</strong> {{ resultado.sampleId }}</p>
+    <p>
+      <strong>Estatus:</strong>
+      <span
+        class="status-aprobado" [class.status-revision]="resultado.status === 'PENDING'"
+        [class.status-rechazado]="resultado.status === 'REJECTED'">
+        {{ resultado.status }}
+      </span>
+    </p>
+    <p><strong>Similitud:</strong> {{ resultado.similarityScore | percent }}</p>
+    <p *ngIf="resultado.ocrText"><strong>Texto OCR:</strong> {{ resultado.ocrText }}</p>
+  </div>
+</div>
